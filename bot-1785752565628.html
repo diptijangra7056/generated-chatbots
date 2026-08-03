@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAGbot Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="chatbot-container">
+        <div class="chatbot-header">
+            <h1>RAGbot Assistant</h1>
+        </div>
+        <div class="chatbot-conversation" id="conversation">
+            <div class="message">Hello! I'm RAGbot, your AI assistant. How can I assist you today?</div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="user-input" placeholder="Type your message here...">
+            <button id="send-button">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const conversation = document.getElementById('conversation');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+
+        sendButton.addEventListener('click', () => {
+            const userMessage = userInput.value;
+            if (userMessage !== '') {
+                conversation.innerHTML += `<div class="message user-message">${userMessage}</div>`;
+                userInput.value = '';
+                getResponse(userMessage);
+            }
+        });
+
+        function getResponse(message) {
+            const responses = {
+                'hello': 'Hello! How can I assist you today?',
+                'how are you': 'I\'m doing great, thanks for asking! How about you?',
+                'what can you do': 'I can provide information, answer questions, and even help with simple tasks.',
+                'default': 'I didn\'t quite understand that. Could you please rephrase or ask something else?'
+            };
+
+            const userMessage = message.toLowerCase();
+            let response;
+
+            if (userMessage in responses) {
+                response = responses[userMessage];
+            } else {
+                response = responses['default'];
+            }
+
+            conversation.innerHTML += `<div class="message bot-message">${response}</div>`;
+        }
+    </script>
+</body>
+</html>
