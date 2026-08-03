@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAGbot Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="ragbot-container">
+        <div class="ragbot-header">
+            <h1>RAGbot Assistant</h1>
+        </div>
+        <div class="ragbot-chat-window">
+            <div class="ragbot-conversation" id="conversation">
+                <div class="ragbot-message">Hello! I'm RAGbot. How can I assist you today?</div>
+            </div>
+            <form id="ragbot-form">
+                <input type="text" id="user-input" placeholder="Type your message here...">
+                <button type="submit" id="send-button">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const conversationDiv = document.getElementById('conversation');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+        const ragbotForm = document.getElementById('ragbot-form');
+
+        let conversation = [];
+
+        ragbotForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const userMessage = userInput.value.trim();
+            if (userMessage) {
+                conversation.push({ user: userMessage });
+                renderConversation();
+                userInput.value = '';
+                getRagbotResponse(userMessage);
+            }
+        });
+
+        function renderConversation() {
+            conversationDiv.innerHTML = '';
+            conversation.forEach((message) => {
+                if (message.user) {
+                    const userMessage = document.createElement('div');
+                    userMessage.classList.add('ragbot-message', 'user-message');
+                    userMessage.textContent = message.user;
+                    conversationDiv.appendChild(userMessage);
+                } else if (message.ragbot) {
+                    const ragbotMessage = document.createElement('div');
+                    ragbotMessage.classList.add('ragbot-message', 'ragbot-response');
+                    ragbotMessage.textContent = message.ragbot;
+                    conversationDiv.appendChild(ragbotMessage);
+                }
+            });
+        }
+
+        function getRagbotResponse(userMessage) {
+            // Replace this with your actual RAGbot API or logic
+            const ragbotResponse = `RAGbot response: ${userMessage} is a great question!`;
+            conversation.push({ ragbot: ragbotResponse });
+            renderConversation();
+        }
+    </script>
+</body>
+</html>
