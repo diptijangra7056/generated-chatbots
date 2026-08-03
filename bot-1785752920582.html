@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAGbot Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="chatbot-container">
+        <div class="chatbot-header">
+            <h2>RAGbot Assistant</h2>
+            <button id="close-button">&times;</button>
+        </div>
+        <div class="chatbot-body">
+            <div id="chat-log">
+                <div class="message bot">Hello! I'm RAGbot, your virtual assistant. How can I assist you today?</div>
+            </div>
+            <input id="user-input" type="text" placeholder="Type your message...">
+            <button id="send-button">Send</button>
+        </div>
+    </div>
+    <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-questions">
+            <button class="question">What is RAGbot?</button>
+            <div class="answer">RAGbot is an advanced AI-powered chatbot designed to provide assistance and answer questions on a wide range of topics.</div>
+            <button class="question">How do I use RAGbot?</button>
+            <div class="answer">To use RAGbot, simply type your question or message in the chat window, and RAGbot will respond with a helpful answer or solution.</div>
+            <button class="question">What topics does RAGbot support?</button>
+            <div class="answer">RAGbot supports a wide range of topics, including but not limited to: general knowledge, entertainment, technology, health, and finance.</div>
+        </div>
+    </div>
+    <script>
+        const chatLog = document.getElementById('chat-log');
+        const user_input = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+        const closeButton = document.getElementById('close-button');
+
+        sendButton.addEventListener('click', () => {
+            const userInput = user_input.value;
+            if (userInput !== '') {
+                const userMessage = document.createElement('div');
+                userMessage.className = 'message user';
+                userMessage.textContent = userInput;
+                chatLog.appendChild(userMessage);
+                user_input.value = '';
+
+                const botResponse = getBotResponse(userInput);
+                const botMessage = document.createElement('div');
+                botMessage.className = 'message bot';
+                botMessage.textContent = botResponse;
+                chatLog.appendChild(botMessage);
+
+                chatLog.scrollTop = chatLog.scrollHeight;
+            }
+        });
+
+        function getBotResponse(input) {
+            // This function will be replaced with a more advanced AI-powered response system
+            if (input.includes('hello') || input.includes('hi')) {
+                return 'Hello! How are you today?';
+            } else if (input.includes('how are you')) {
+                return 'I\'m doing great, thanks for asking! How can I assist you today?';
+            } else {
+                return 'I didn\'t quite understand that. Can you please rephrase or ask a different question?';
+            }
+        }
+
+        closeButton.addEventListener('click', () => {
+            document.querySelector('.chatbot-container').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
